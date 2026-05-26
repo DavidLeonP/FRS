@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="app-api-base-url" content="../api/" />
+    <title>Findings Workspace | Financial Reporting System</title>
+    <link rel="stylesheet" href="./assets/css/app.css" />
+  </head>
+  <body class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>FRS</h1>
+        <p>Rule-based findings and recommendation workspace grounded in the saved financial and planning model.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Main</div>
+        <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+        <a class="sidebar-link" href="./setup.html">Company or Project Setup</a>
+        <a class="sidebar-link" href="./financial-data.html">Financial Data Workspace</a>
+        <a class="sidebar-link" href="./statements.html">Statements & Mapping</a>
+        <a class="sidebar-link" href="./scenarios.html">Scenario Builder</a>
+        <a class="sidebar-link" href="./assumptions.html">Assumptions Workspace</a>
+        <a class="sidebar-link" href="./analysis.html">Analysis Workspace</a>
+        <a class="sidebar-link is-active" href="./findings.html">Findings Workspace</a>
+        <a class="sidebar-link" href="./journal-entries.html">Journal Entries</a>
+        <a class="sidebar-link" href="./workspace.html">Movements Workspace</a>
+        <a class="sidebar-link" href="./report-builder.html">Report Workspace</a>
+      </nav>
+
+      <section class="sidebar-meta">
+        <strong>Current user</strong>
+        <span data-current-user>Loading...</span>
+      </section>
+
+      <button id="logout-button" class="button button-secondary">Logout</button>
+    </aside>
+
+    <main class="shell-main">
+      <header class="page-header">
+        <h2>Findings Workspace</h2>
+        <p id="findings-case-title">Loading current analysis case...</p>
+      </header>
+
+      <section class="page-body section-stack">
+        <section class="form-panel">
+          <div class="page-nav-inline">
+            <a class="button button-secondary" href="./analysis.html">Back to analysis</a>
+            <a class="button button-secondary" href="./report-builder.html">Open report workspace</a>
+          </div>
+          <p id="findings-status" class="status">Waiting for findings engine.</p>
+        </section>
+
+        <div class="content-grid">
+          <section class="form-panel">
+            <h3>Generated Findings</h3>
+            <div id="findings-list" class="section-stack"></div>
+          </section>
+
+          <aside class="section-stack">
+            <section class="info-panel">
+              <h3>Recommendation Groups</h3>
+              <div id="recommendation-groups" class="section-stack"></div>
+            </section>
+
+            <section class="info-panel">
+              <h3>Rule Reference</h3>
+              <div id="rule-reference-list" class="section-stack"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./assets/js/findings.js"></script>
+  </body>
+</html>

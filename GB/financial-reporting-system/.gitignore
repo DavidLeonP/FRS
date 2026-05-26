@@ -1,0 +1,6 @@
+/backend/storage/data/
+/backend/storage/logs/*.log
+/backend/storage/reports/*
+/backend/storage/uploads/*
+!.gitkeep
+.env

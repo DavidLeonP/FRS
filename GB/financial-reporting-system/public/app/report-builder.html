@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="app-api-base-url" content="../api/" />
+    <title>Report Workspace | Financial Reporting System</title>
+    <link rel="stylesheet" href="./assets/css/app.css" />
+  </head>
+  <body class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>FRS</h1>
+        <p>Prepare executive summary, findings, annexes, and approval status for the final deliverable.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Main</div>
+        <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+        <a class="sidebar-link" href="./portfolio.html">Portfolio</a>
+        <a class="sidebar-link" href="./setup.html">Company or Project Setup</a>
+        <a class="sidebar-link" href="./financial-data.html">Financial Data Workspace</a>
+        <a class="sidebar-link" href="./statements.html">Statements & Mapping</a>
+        <a class="sidebar-link" href="./scenarios.html">Scenario Builder</a>
+        <a class="sidebar-link" href="./assumptions.html">Assumptions Workspace</a>
+        <a class="sidebar-link" href="./analysis.html">Analysis Workspace</a>
+        <a class="sidebar-link" href="./findings.html">Findings Workspace</a>
+        <a class="sidebar-link" href="./journal-entries.html">Journal Entries</a>
+        <a class="sidebar-link" href="./workspace.html">Movements Workspace</a>
+        <a class="sidebar-link" href="./reconciliation.html">Reconciliation</a>
+        <a class="sidebar-link is-active" href="./report-builder.html">Report Workspace</a>
+      </nav>
+
+      <section class="sidebar-meta">
+        <strong>Current user</strong>
+        <span data-current-user>Loading...</span>
+      </section>
+
+      <button id="logout-button" class="button button-secondary">Logout</button>
+    </aside>
+
+    <main class="shell-main">
+      <header class="page-header">
+        <h2>Report Workspace</h2>
+        <p>Captures the management-facing content required by the report template: summary, findings, recommendation, annex scope, and workflow status.</p>
+      </header>
+
+      <section class="page-body">
+        <div class="content-grid">
+          <div class="section-stack">
+            <section class="form-panel">
+              <h3>Executive Report Inputs</h3>
+              <form id="report-builder-form" class="stacked-grid">
+                <div class="field-grid">
+                  <label>
+                    Report title
+                    <input id="report-title" type="text" placeholder="Feasibility Review - Expansion Scenario" />
+                  </label>
+
+                  <label>
+                    Business or project name
+                    <input id="report-entity-name" type="text" placeholder="Example Manufacturing Group" />
+                  </label>
+
+                  <label>
+                    Periods or horizon analyzed
+                    <input id="report-periods" type="text" placeholder="FY2023 to FY2025 / 24-month projection" />
+                  </label>
+
+                  <label>
+                    Final recommendation
+                    <select id="final-recommendation">
+                      <option value="approve">approve</option>
+                      <option value="monitor">monitor</option>
+                      <option value="restructure">restructure</option>
+                      <option value="reject">reject</option>
+                      <option value="request-more-information">request more information</option>
+                    </select>
+                  </label>
+                </div>
+
+                <label>
+                  Overall conclusion
+                  <textarea id="overall-conclusion" placeholder="State the headline financial conclusion in management language and anchor it to evidence."></textarea>
+                </label>
+
+                <div class="field-grid">
+                  <label>
+                    Positive finding 1
+                    <input id="positive-finding-1" type="text" />
+                  </label>
+
+                  <label>
+                    Positive finding 2
+                    <input id="positive-finding-2" type="text" />
+                  </label>
+
+                  <label>
+                    Positive finding 3
+                    <input id="positive-finding-3" type="text" />
+                  </label>
+
+                  <label>
+                    Risk finding 1
+                    <input id="risk-finding-1" type="text" />
+                  </label>
+
+                  <label>
+                    Risk finding 2
+                    <input id="risk-finding-2" type="text" />
+                  </label>
+
+                  <label>
+                    Risk finding 3
+                    <input id="risk-finding-3" type="text" />
+                  </label>
+                </div>
+
+                <label>
+                  Validation warnings to disclose
+                  <textarea id="validation-warnings" placeholder="List unresolved validation warnings that should remain visible in the report."></textarea>
+                </label>
+
+                <label>
+                  Analyst commentary
+                  <textarea id="analyst-commentary" placeholder="Document analyst judgement, overrides, and decision conditions before approval."></textarea>
+                </label>
+
+                <div class="checkbox-grid">
+                  <label class="checkbox-card">
+                    <input id="include-formulas-annex" type="checkbox" checked />
+                    <span>Include formulas and metrics appendix.</span>
+                  </label>
+
+                  <label class="checkbox-card">
+                    <input id="include-scenario-annex" type="checkbox" checked />
+                    <span>Include assumptions and scenario annex.</span>
+                  </label>
+
+                  <label class="checkbox-card">
+                    <input id="include-account-mapping-annex" type="checkbox" />
+                    <span>Include account mapping summary.</span>
+                  </label>
+
+                  <label class="checkbox-card">
+                    <input id="include-movement-summary-annex" type="checkbox" />
+                    <span>Include movement category summary.</span>
+                  </label>
+
+                  <label class="checkbox-card">
+                    <input id="workflow-draft-generated" type="checkbox" />
+                    <span>Draft report already generated by engine.</span>
+                  </label>
+
+                  <label class="checkbox-card">
+                    <input id="workflow-reviewed" type="checkbox" />
+                    <span>Analyst review completed.</span>
+                  </label>
+
+                  <label class="checkbox-card">
+                    <input id="workflow-management-adjusted" type="checkbox" />
+                    <span>Management assumption review completed.</span>
+                  </label>
+
+                  <label class="checkbox-card">
+                    <input id="workflow-approved" type="checkbox" />
+                    <span>Final approval granted for export.</span>
+                  </label>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="button">Save report draft</button>
+                  <button type="button" id="report-preview-button" class="button button-secondary">Load backend preview</button>
+                  <button type="button" id="report-generate-button" class="button button-secondary">Generate archived version</button>
+                  <button type="button" class="button button-secondary" data-clear-draft>Clear draft</button>
+                  <a class="button button-secondary" href="./findings.html">Open findings workspace</a>
+                  <a class="button button-secondary" href="./workspace.html">Open movements workspace</a>
+                </div>
+              </form>
+
+              <p id="report-builder-status" class="status">This report workspace now captures the narrative and approval data that previously had no dedicated form.</p>
+            </section>
+          </div>
+
+          <aside class="section-stack">
+            <section class="info-panel">
+              <h3>Report Rules</h3>
+              <ul class="muted-list">
+                <li>Every conclusion must cite evidence.</li>
+                <li>Historical facts and projected expectations must stay separate.</li>
+                <li>Material movement drivers should be referenced when available.</li>
+              </ul>
+            </section>
+
+            <section class="info-panel">
+              <h3>Status Workflow</h3>
+              <p>The form follows the draft, review, optional adjustments, approval, export lifecycle described in the report template.</p>
+            </section>
+
+            <section class="info-panel">
+              <h3>Generated Preview</h3>
+              <pre id="report-preview-output" class="output">Preview not loaded yet.</pre>
+            </section>
+
+            <section class="info-panel">
+              <h3>Archived Versions</h3>
+              <div id="report-versions-list" class="stacked-grid">
+                <p>No generated versions yet.</p>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./assets/js/report-builder.js"></script>
+  </body>
+</html>

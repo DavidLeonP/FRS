@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="app-api-base-url" content="../api/" />
+    <title>Login | Financial Reporting System</title>
+    <link rel="stylesheet" href="./assets/css/app.css" />
+  </head>
+  <body class="auth-shell">
+    <main class="auth-card">
+      <h1 class="auth-title">Financial Reporting System</h1>
+      <p class="auth-subtitle">
+        Enter your credentials to access the dashboard, accounting workspace, and the next process screens built over the new stable PHP 7.2 API architecture.
+      </p>
+
+      <form id="login-form" class="grid-form">
+        <label>
+          Username
+          <input type="text" id="username" value="admin" autocomplete="username" required />
+        </label>
+
+        <label>
+          Password
+          <input type="password" id="password" value="admin123" autocomplete="current-password" required />
+        </label>
+
+        <button type="submit" class="button">Sign in</button>
+      </form>
+
+      <p id="auth-status" class="status">Use your API bootstrap credentials to start the session.</p>
+
+      <p class="auth-footer">
+        First stage of the multipage UI. After login, the app redirects to the dashboard and from there to the accounting workspace.
+      </p>
+    </main>
+
+    <script type="module" src="./assets/js/login.js"></script>
+  </body>
+</html>

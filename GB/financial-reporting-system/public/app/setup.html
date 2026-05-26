@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="app-api-base-url" content="../api/" />
+    <title>Setup | Financial Reporting System</title>
+    <link rel="stylesheet" href="./assets/css/app.css" />
+  </head>
+  <body class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>FRS</h1>
+        <p>Functional setup for company, project, and continuous operations analysis.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Main</div>
+        <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+        <a class="sidebar-link is-active" href="./setup.html">Company or Project Setup</a>
+        <a class="sidebar-link" href="./financial-data.html">Financial Data Workspace</a>
+        <a class="sidebar-link" href="./statements.html">Statements & Mapping</a>
+        <a class="sidebar-link" href="./scenarios.html">Scenario Builder</a>
+        <a class="sidebar-link" href="./assumptions.html">Assumptions Workspace</a>
+        <a class="sidebar-link" href="./analysis.html">Analysis Workspace</a>
+        <a class="sidebar-link" href="./findings.html">Findings Workspace</a>
+        <a class="sidebar-link" href="./journal-entries.html">Journal Entries</a>
+        <a class="sidebar-link" href="./workspace.html">Movements Workspace</a>
+        <a class="sidebar-link" href="./report-builder.html">Report Workspace</a>
+      </nav>
+
+      <section class="sidebar-meta">
+        <strong>Current user</strong>
+        <span data-current-user>Loading...</span>
+      </section>
+
+      <button id="logout-button" class="button button-secondary">Logout</button>
+    </aside>
+
+    <main class="shell-main">
+      <header class="page-header">
+        <h2>Company Or Project Setup</h2>
+        <p>Captures the master context requested by the functional definition before statements, movements, assumptions, and reporting are prepared.</p>
+      </header>
+
+      <section class="page-body">
+        <div class="content-grid">
+          <div class="section-stack">
+            <section class="form-panel">
+              <h3>Master Context</h3>
+              <p class="helper-text">These fields cover operating mode, company profile, reporting standard, analysis objective, and scenario ownership.</p>
+
+              <form id="setup-form" class="stacked-grid">
+                <div class="field-grid">
+                  <label>
+                    Operating mode
+                    <select id="operating-mode">
+                      <option value="company">company mode</option>
+                      <option value="project">project mode</option>
+                      <option value="continuous">continuous operations mode</option>
+                    </select>
+                  </label>
+
+                  <label>
+                    Company or project name
+                    <input id="entity-name" type="text" placeholder="Example Manufacturing Group" />
+                  </label>
+
+                  <label>
+                    Industry
+                    <input id="industry" type="text" placeholder="Food manufacturing" />
+                  </label>
+
+                  <label>
+                    Country
+                    <input id="country" type="text" placeholder="Ecuador" />
+                  </label>
+
+                  <label>
+                    Currency
+                    <select id="currency">
+                      <option value="USD">USD</option>
+                      <option value="EUR">EUR</option>
+                      <option value="PEN">PEN</option>
+                      <option value="COP">COP</option>
+                    </select>
+                  </label>
+
+                  <label>
+                    Reporting standard
+                    <input id="reporting-standard" type="text" placeholder="Local GAAP / IFRS" />
+                  </label>
+
+                  <label>
+                    Scenario owner
+                    <input id="scenario-owner" type="text" placeholder="Finance Manager" />
+                  </label>
+
+                  <label>
+                    Scenario version
+                    <input id="scenario-version" type="text" placeholder="v1.0 baseline" />
+                  </label>
+
+                  <label>
+                    Horizon in months
+                    <input id="horizon-months" type="number" min="1" step="1" value="12" />
+                  </label>
+
+                  <label>
+                    Benchmark reference
+                    <input id="benchmark-reference" type="text" placeholder="Industry average 2025" />
+                  </label>
+                </div>
+
+                <label>
+                  Analysis objective
+                  <textarea id="analysis-objective" placeholder="Explain whether the company needs working capital, whether the project is feasible, or what strategic decision is under review."></textarea>
+                </label>
+
+                <label>
+                  Scope notes
+                  <textarea id="scope-notes" placeholder="Describe data source, responsible analyst, material exclusions, and special conditions for the engagement."></textarea>
+                </label>
+
+                <div class="form-actions">
+                  <button type="submit" class="button">Save setup draft</button>
+                  <button type="button" class="button button-secondary" data-clear-draft>Clear draft</button>
+                  <a class="button button-secondary" href="./financial-data.html">Continue to financial data</a>
+                </div>
+              </form>
+
+              <p id="setup-status" class="status">This screen now saves company and analysis-case context to the API and keeps a local draft while you edit.</p>
+            </section>
+          </div>
+
+          <aside class="section-stack">
+            <section class="info-panel">
+              <h3>Required Context</h3>
+              <div class="pill-list">
+                <span class="pill">company name</span>
+                <span class="pill">industry</span>
+                <span class="pill">country</span>
+                <span class="pill">currency</span>
+                <span class="pill">objective</span>
+                <span class="pill">version owner</span>
+              </div>
+            </section>
+
+            <section class="info-panel">
+              <h3>Functional Fit</h3>
+              <p>This setup screen aligns with the "Company or project setup" screen map and the context data requirements from the functional definition.</p>
+              <ul class="muted-list">
+                <li>Supports company, project, and continuous operations modes.</li>
+                <li>Separates analysis objective from the rest of the financial capture flow.</li>
+                <li>Prepares versioned scenarios before assumptions and reports are created.</li>
+              </ul>
+            </section>
+
+            <section class="info-panel">
+              <h3>Flow Coverage</h3>
+              <p>After setup, the user should continue with historical statements or movement-backed financial data, then move into assumptions and reporting.</p>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./assets/js/setup.js"></script>
+  </body>
+</html>

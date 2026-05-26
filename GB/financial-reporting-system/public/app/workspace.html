@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="app-api-base-url" content="../api/" />
+    <title>Workspace | Financial Reporting System</title>
+    <link rel="stylesheet" href="./assets/css/app.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Accounting Workspace</h1>
+        <p>Operational screen for periods, account catalog, journal entries, movements, trial balance, and integration debugging within the broader financial workflow.</p>
+      </div>
+      <div class="inline-actions">
+        <a class="button button-secondary" href="./dashboard.html">Dashboard</a>
+        <a class="button button-secondary" href="./setup.html">Setup</a>
+        <a class="button button-secondary" href="./financial-data.html">Financial Data</a>
+        <a class="button button-secondary" href="./statements.html">Statements</a>
+        <a class="button button-secondary" href="./scenarios.html">Scenarios</a>
+        <a class="button button-secondary" href="./assumptions.html">Assumptions</a>
+        <a class="button button-secondary" href="./analysis.html">Analysis</a>
+        <a class="button button-secondary" href="./findings.html">Findings</a>
+        <a class="button button-secondary" href="./journal-entries.html">Journal Entries</a>
+        <a class="button button-secondary" href="./report-builder.html">Report Workspace</a>
+        <button id="logout-button" class="button button-secondary">Logout</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card">
+        <h2>Connection</h2>
+        <form id="login-form" class="grid-form">
+          <label>
+            Username
+            <input type="text" id="username" value="admin" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="password" value="admin123" required />
+          </label>
+          <button type="submit" class="button">Connect with Basic Auth</button>
+        </form>
+        <p id="auth-status" class="status">Not authenticated.</p>
+      </section>
+
+      <section class="card">
+        <h2>System Checks</h2>
+        <div class="inline-actions">
+          <button id="health-button" class="button">Check health</button>
+          <button id="profile-button" class="button">Load profile</button>
+          <button id="cases-button" class="button">Load analysis cases</button>
+        </div>
+        <pre id="system-output" class="output"></pre>
+      </section>
+
+      <section id="periods" class="card">
+        <h2>Periods</h2>
+        <div class="inline-actions">
+          <button id="load-periods-button" class="button">Load periods</button>
+          <button id="ensure-period-button" class="button">Ensure period from posting date</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Label</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="periods-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="accounts" class="card">
+        <h2>Chart Of Accounts</h2>
+        <div class="inline-actions">
+          <button id="load-accounts-button" class="button">Load accounts</button>
+        </div>
+        <form id="account-form" class="grid-form compact-form">
+          <label>
+            Code
+            <input type="text" id="account-code" value="110103" required />
+          </label>
+          <label>
+            Name
+            <input type="text" id="account-name" value="Caja Chica" required />
+          </label>
+          <label>
+            Account type
+            <select id="account-type">
+              <option value="asset">asset</option>
+              <option value="liability">liability</option>
+              <option value="equity">equity</option>
+              <option value="revenue">revenue</option>
+              <option value="expense">expense</option>
+            </select>
+          </label>
+          <label>
+            Statement section
+            <select id="account-statement-section">
+              <option value="balance_sheet">balance_sheet</option>
+              <option value="income_statement">income_statement</option>
+            </select>
+          </label>
+          <button type="submit" class="button">Create account</button>
+        </form>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Statement</th>
+              </tr>
+            </thead>
+            <tbody id="accounts-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="journal" class="card card-full">
+        <h2>Create Draft Journal Entry</h2>
+        <form id="journal-form" class="grid-form">
+          <label>
+            Analysis case
+            <input type="number" id="analysis-case-id" value="1" min="1" required />
+          </label>
+          <label>
+            Reference
+            <input type="text" id="entry-reference" value="AJ-0001" />
+          </label>
+          <label>
+            Document number
+            <input type="text" id="entry-document-number" value="DOC-001" />
+          </label>
+          <label class="wide">
+            Description
+            <input type="text" id="entry-description" value="Initial accounting test entry" required />
+          </label>
+          <label>
+            Document date
+            <input type="date" id="entry-document-date" required />
+          </label>
+          <label>
+            Posting date
+            <input type="date" id="entry-posting-date" required />
+          </label>
+          <div class="wide">
+            <div class="inline-actions">
+              <button type="button" id="add-line-button" class="button">Add line</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Account</th>
+                    <th>Debit</th>
+                    <th>Credit</th>
+                    <th>Notes</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="journal-lines-body"></tbody>
+              </table>
+            </div>
+          </div>
+          <p id="journal-totals" class="status">Debit: 0.00 | Credit: 0.00 | Difference: 0.00</p>
+          <button type="submit" class="button">Create draft journal entry</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Journal Entries</h2>
+        <div class="inline-actions">
+          <button id="load-journal-entries-button" class="button">Refresh entries</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Status</th>
+                <th>Document</th>
+                <th>Description</th>
+                <th>Debit</th>
+                <th>Credit</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="journal-entries-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="movements" class="card card-full">
+        <h2>Create Draft Movement</h2>
+        <form id="movement-form" class="grid-form">
+          <label>
+            Movement type
+            <select id="movement-type">
+              <option value="sale">sale</option>
+              <option value="collection">collection</option>
+              <option value="purchase">purchase</option>
+              <option value="payment">payment</option>
+              <option value="journal">journal</option>
+            </select>
+          </label>
+          <label>
+            Document number
+            <input type="text" id="movement-document-number" value="MOV-001" required />
+          </label>
+          <label>
+            Counterparty
+            <input type="text" id="movement-counterparty-name" value="Demo Counterparty" />
+          </label>
+          <label>
+            Document date
+            <input type="date" id="movement-document-date" required />
+          </label>
+          <label>
+            Posting date
+            <input type="date" id="movement-posting-date" required />
+          </label>
+          <label>
+            Debit account
+            <select id="movement-debit-account"></select>
+          </label>
+          <label>
+            Credit account
+            <select id="movement-credit-account"></select>
+          </label>
+          <label>
+            Amount
+            <input type="number" id="movement-amount" value="500.00" min="0.01" step="0.01" required />
+          </label>
+          <button type="submit" class="button">Create draft movement</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Movements</h2>
+        <div class="inline-actions">
+          <button id="load-movements-button" class="button">Refresh movements</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Status</th>
+                <th>Type</th>
+                <th>Document</th>
+                <th>Posting date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="movements-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Posted Journal Book</h2>
+        <div class="inline-actions">
+          <button id="load-journal-book-button" class="button">Load journal book</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Posting date</th>
+                <th>Document</th>
+                <th>Description</th>
+                <th>Total debit</th>
+                <th>Total credit</th>
+              </tr>
+            </thead>
+            <tbody id="journal-book-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Trial Balance</h2>
+        <div class="inline-actions">
+          <button id="load-trial-balance-button" class="button">Load trial balance</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Code</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Debit</th>
+                <th>Credit</th>
+                <th>Balance</th>
+              </tr>
+            </thead>
+            <tbody id="trial-balance-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card card-full">
+        <h2>Debug Output</h2>
+        <pre id="debug-output" class="output"></pre>
+      </section>
+    </main>
+
+    <script type="module" src="./assets/js/app.js"></script>
+  </body>
+</html>

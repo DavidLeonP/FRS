@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guia Funcional de Usuario | Financial Reporting System</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f4f6f8;
+        color: #1f2933;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #f4f6f8;
+        color: #1f2933;
+      }
+
+      .hero {
+        padding: 40px 24px;
+        background: #0f172a;
+        color: #ffffff;
+      }
+
+      .hero h1 {
+        margin: 0 0 12px;
+        font-size: 34px;
+      }
+
+      .hero p {
+        margin: 0;
+        max-width: 860px;
+        line-height: 1.6;
+        color: #cbd5e1;
+      }
+
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 1px solid #d9e2ec;
+        border-radius: 14px;
+        padding: 22px;
+        margin-bottom: 20px;
+      }
+
+      .grid {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+
+      .step-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .step {
+        border: 1px solid #d9e2ec;
+        border-radius: 12px;
+        padding: 16px;
+        background: #f8fafc;
+      }
+
+      .step strong {
+        display: block;
+        margin-bottom: 8px;
+      }
+
+      h2 {
+        margin-top: 0;
+      }
+
+      ul {
+        padding-left: 20px;
+        line-height: 1.6;
+      }
+
+      code {
+        background: #e5e7eb;
+        padding: 2px 6px;
+        border-radius: 6px;
+      }
+
+      .note {
+        padding: 14px 16px;
+        border-radius: 10px;
+        background: #eff6ff;
+        color: #1d4ed8;
+      }
+
+      .path {
+        font-family: monospace;
+        word-break: break-all;
+      }
+
+      .footer {
+        padding: 8px 24px 32px;
+        color: #52606d;
+        font-size: 14px;
+      }
+
+      @media (max-width: 720px) {
+        .hero h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+  </head>
+  <body>
+    <section class="hero">
+      <h1>Guia Funcional de Usuario</h1>
+      <p>
+        Documento funcional para operar el nuevo <strong>Financial Reporting System</strong> paso a paso:
+        desde la creacion del caso, la carga financiera y la operacion contable, hasta el analisis,
+        los hallazgos y la generacion del informe archivado.
+      </p>
+    </section>
+
+    <main class="container">
+      <section class="card">
+        <h2>Objetivo del sistema</h2>
+        <p>
+          El sistema permite centralizar el trabajo financiero y de factibilidad en un solo flujo:
+          captura de contexto, carga de estados, registro de movimientos y asientos, conciliacion,
+          escenarios, supuestos, indicadores, findings y reportes ejecutivos.
+        </p>
+        <div class="note">
+          Concepto clave: todo gira alrededor de un <code>analysis case</code> activo. Ese caso conecta
+          los datos contables, analiticos y de reporting.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Orden recomendado de uso</h2>
+        <div class="step-list">
+          <div class="step">
+            <strong>1. Login y Dashboard</strong>
+            Entrar al sistema, validar credenciales y confirmar salud del ambiente.
+          </div>
+          <div class="step">
+            <strong>2. Company or Project Setup</strong>
+            Crear el caso, definir modo operativo, entidad, objetivo, horizonte y benchmark.
+          </div>
+          <div class="step">
+            <strong>3. Financial Data Workspace</strong>
+            Declarar si la base sera por estados, movimientos o base hibrida.
+          </div>
+          <div class="step">
+            <strong>4. Statements &amp; Mapping</strong>
+            Cargar estados financieros, mapear cuentas crudas y normalizar la estructura.
+          </div>
+          <div class="step">
+            <strong>5. Accounting Workspace y Journal Entries</strong>
+            Gestionar periodos, catalogo, asientos, movimientos, aprobaciones, posteos y reversos.
+          </div>
+          <div class="step">
+            <strong>6. Reconciliation</strong>
+            Revisar caja, clientes, proveedores, inventario y excepciones antes del analisis.
+          </div>
+          <div class="step">
+            <strong>7. Scenario Builder y Assumptions</strong>
+            Crear escenarios y registrar supuestos para planeacion y factibilidad.
+          </div>
+          <div class="step">
+            <strong>8. Analysis y Findings</strong>
+            Revisar indicadores, interpretarlos y validar hallazgos generados por reglas.
+          </div>
+          <div class="step">
+            <strong>9. Report Workspace</strong>
+            Completar el draft, cargar preview, generar version archivada y dejar trazabilidad.
+          </div>
+          <div class="step">
+            <strong>10. Portfolio</strong>
+            Consultar los casos activos y los reportes recientes generados.
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Flujo funcional general</h2>
+        <div class="mermaid">
+flowchart TD
+    A[Login] --> B[Dashboard]
+    B --> C[Setup]
+    C --> D[Financial Data]
+    D --> E[Statements and Mapping]
+    E --> F[Accounting Workspace]
+    F --> G[Journal Entries]
+    F --> H[Movements]
+    G --> I[Reconciliation]
+    H --> I
+    D --> J[Scenario Builder]
+    J --> K[Assumptions]
+    I --> L[Analysis]
+    K --> L
+    L --> M[Findings]
+    M --> N[Report Workspace]
+    N --> O[Generate Archived Version]
+    O --> P[Portfolio]
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Ruta operativa</h2>
+          <ul>
+            <li>Usar <code>Accounting Workspace</code> para periodos y catalogo.</li>
+            <li>Usar <code>Journal Entries</code> para ajustes, provisiones y reclasificaciones.</li>
+            <li>Usar <code>Movements Workspace</code> para ventas, pagos, compras y cobranzas.</li>
+            <li>Usar <code>Reconciliation</code> antes del reporte si la base depende de movimientos.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2>Ruta analitica</h2>
+          <ul>
+            <li><code>Setup</code> define el objetivo del caso.</li>
+            <li><code>Financial Data</code> y <code>Statements</code> construyen la base.</li>
+            <li><code>Scenarios</code> y <code>Assumptions</code> preparan la planeacion.</li>
+            <li><code>Analysis</code> y <code>Findings</code> sustentan la decision final.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="card">
+        <h2>Ciclo de vida de asientos y movimientos</h2>
+        <div class="mermaid">
+stateDiagram-v2
+    [*] --> Draft
+    Draft --> Approved: aprobar
+    Draft --> Cancelled: cancelar
+    Approved --> Posted: postear
+    Approved --> Cancelled: cancelar
+    Posted --> Reversed: reversar
+    Cancelled --> [*]
+    Reversed --> [*]
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Flujo del reporte</h2>
+        <div class="mermaid">
+sequenceDiagram
+    participant U as Usuario
+    participant R as Report Workspace
+    participant A as Analytics Backend
+    participant F as Findings Backend
+    participant S as Storage/Archive
+    participant P as Portfolio
+
+    U->>R: Completa draft del reporte
+    U->>R: Solicita preview
+    R->>A: Solicita resumen analitico
+    R->>F: Solicita findings
+    A-->>R: Devuelve metricas
+    F-->>R: Devuelve hallazgos
+    U->>R: Genera version archivada
+    R->>S: Guarda dataset del reporte
+    R->>P: Registra version
+    P-->>U: Reporte visible en portafolio
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Reglas funcionales recomendadas</h2>
+        <ul>
+          <li>No postear asientos ni movimientos en periodos cerrados.</li>
+          <li>No emitir reporte sin revisar antes conciliacion, analisis y findings.</li>
+          <li>Usar el escenario activo correcto antes de guardar supuestos o generar reportes.</li>
+          <li>Si existen reversos, usarlos como correccion formal en vez de eliminar informacion.</li>
+          <li>Diferenciar claramente si el caso trabaja con base por estados, por movimientos o hibrida.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Ubicacion de la documentacion</h2>
+        <p>Documentacion fuente en Markdown:</p>
+        <p class="path">financial-reporting-system/docs/guia-funcional-usuario/</p>
+        <p>Version HTML publicada dentro de la aplicacion:</p>
+        <p class="path">financial-reporting-system/public/app/docs/guia-funcional-usuario/index.html</p>
+      </section>
+    </main>
+
+    <div class="footer">
+      Guia preparada para uso funcional, capacitacion y despliegue junto al sistema.
+    </div>
+  </body>
+</html>

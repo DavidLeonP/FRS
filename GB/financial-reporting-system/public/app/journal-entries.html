@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="app-api-base-url" content="../api/" />
+    <title>Journal Entries | Financial Reporting System</title>
+    <link rel="stylesheet" href="./assets/css/app.css" />
+  </head>
+  <body class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>FRS</h1>
+        <p>Dedicated workspace for manual journal capture, approval lifecycle, posting, cancellation, and reversal.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Main</div>
+        <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+        <a class="sidebar-link" href="./setup.html">Company or Project Setup</a>
+        <a class="sidebar-link" href="./financial-data.html">Financial Data Workspace</a>
+        <a class="sidebar-link" href="./statements.html">Statements & Mapping</a>
+        <a class="sidebar-link" href="./scenarios.html">Scenario Builder</a>
+        <a class="sidebar-link" href="./assumptions.html">Assumptions Workspace</a>
+        <a class="sidebar-link" href="./analysis.html">Analysis Workspace</a>
+        <a class="sidebar-link" href="./findings.html">Findings Workspace</a>
+        <a class="sidebar-link is-active" href="./journal-entries.html">Journal Entries</a>
+        <a class="sidebar-link" href="./workspace.html">Accounting Workspace</a>
+        <a class="sidebar-link" href="./report-builder.html">Report Workspace</a>
+
+        <div class="sidebar-section-title">Operational areas</div>
+        <a class="sidebar-link" href="./workspace.html#periods">Periods</a>
+        <a class="sidebar-link" href="./workspace.html#accounts">Chart of accounts</a>
+        <a class="sidebar-link" href="./workspace.html#movements">Movements</a>
+      </nav>
+
+      <section class="sidebar-meta">
+        <strong>Current user</strong>
+        <span data-current-user>Loading...</span>
+      </section>
+
+      <button id="logout-button" class="button button-secondary">Logout</button>
+    </aside>
+
+    <main class="shell-main">
+      <header class="page-header">
+        <h2>Journal Entry Workspace</h2>
+        <p id="journal-case-title">Loading current analysis case...</p>
+      </header>
+
+      <section class="page-body section-stack">
+        <section class="form-panel">
+          <div class="page-nav-inline">
+            <a class="button button-secondary" href="./workspace.html">Open accounting workspace</a>
+            <a class="button button-secondary" href="./analysis.html">Open analysis workspace</a>
+          </div>
+          <p id="journal-page-status" class="status">Waiting for journal entry module.</p>
+        </section>
+
+        <div class="content-grid">
+          <section class="form-panel">
+            <h3>Create Draft Journal Entry</h3>
+            <form id="dedicated-journal-form" class="stacked-grid">
+              <div class="field-grid">
+                <label>
+                  Analysis case ID
+                  <input type="number" id="dedicated-analysis-case-id" min="1" readonly />
+                </label>
+
+                <label>
+                  Reference
+                  <input type="text" id="dedicated-entry-reference" value="AJ-0001" />
+                </label>
+
+                <label>
+                  Document number
+                  <input type="text" id="dedicated-entry-document-number" value="DOC-001" />
+                </label>
+
+                <label>
+                  Document date
+                  <input type="date" id="dedicated-entry-document-date" required />
+                </label>
+
+                <label>
+                  Posting date
+                  <input type="date" id="dedicated-entry-posting-date" required />
+                </label>
+              </div>
+
+              <label>
+                Description
+                <input type="text" id="dedicated-entry-description" value="Manual adjustment entry" required />
+              </label>
+
+              <div class="inline-actions">
+                <button type="button" id="dedicated-add-line-button" class="button">Add line</button>
+              </div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Account</th>
+                      <th>Debit</th>
+                      <th>Credit</th>
+                      <th>Notes</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dedicated-journal-lines-body"></tbody>
+                </table>
+              </div>
+
+              <p id="dedicated-journal-totals" class="status">Debit: 0.00 | Credit: 0.00 | Difference: 0.00</p>
+
+              <div class="form-actions">
+                <button type="submit" class="button">Create draft journal entry</button>
+                <button type="button" id="dedicated-reset-journal-button" class="button button-secondary">Reset form</button>
+              </div>
+            </form>
+          </section>
+
+          <aside class="section-stack">
+            <section class="info-panel">
+              <h3>Lifecycle</h3>
+              <ul class="muted-list">
+                <li>Draft creation with balanced lines.</li>
+                <li>Approval before posting.</li>
+                <li>Posting into open periods only.</li>
+                <li>Cancellation before posting or controlled reversal after posting.</li>
+              </ul>
+            </section>
+
+            <section class="info-panel">
+              <h3>Controls</h3>
+              <p>Use this workspace for manual adjustments, accruals, reclassifications, depreciation, and end-of-period entries.</p>
+            </section>
+          </aside>
+        </div>
+
+        <section class="form-panel">
+          <h3>Approval Queue</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Status</th>
+                  <th>Document</th>
+                  <th>Description</th>
+                  <th>Debit</th>
+                  <th>Credit</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="dedicated-queue-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="form-panel">
+          <h3>Journal History</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Status</th>
+                  <th>Document</th>
+                  <th>Description</th>
+                  <th>Debit</th>
+                  <th>Credit</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="dedicated-history-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="form-panel">
+          <h3>Posted Journal Book</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Posting date</th>
+                  <th>Document</th>
+                  <th>Description</th>
+                  <th>Total debit</th>
+                  <th>Total credit</th>
+                </tr>
+              </thead>
+              <tbody id="dedicated-journal-book-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="form-panel">
+          <h3>Entry Detail Output</h3>
+          <pre id="dedicated-journal-debug-output" class="output compact-output"></pre>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./assets/js/journal-entries.js"></script>
+  </body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="app-api-base-url" content="../api/" />
+    <title>Scenarios | Financial Reporting System</title>
+    <link rel="stylesheet" href="./assets/css/app.css" />
+  </head>
+  <body class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>FRS</h1>
+        <p>Scenario builder for baseline, conservative, optimistic, and custom planning variants.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Main</div>
+        <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+        <a class="sidebar-link" href="./setup.html">Company or Project Setup</a>
+        <a class="sidebar-link" href="./financial-data.html">Financial Data Workspace</a>
+        <a class="sidebar-link" href="./statements.html">Statements & Mapping</a>
+        <a class="sidebar-link is-active" href="./scenarios.html">Scenario Builder</a>
+        <a class="sidebar-link" href="./assumptions.html">Assumptions Workspace</a>
+        <a class="sidebar-link" href="./analysis.html">Analysis Workspace</a>
+        <a class="sidebar-link" href="./findings.html">Findings Workspace</a>
+        <a class="sidebar-link" href="./journal-entries.html">Journal Entries</a>
+        <a class="sidebar-link" href="./report-builder.html">Report Workspace</a>
+      </nav>
+
+      <section class="sidebar-meta">
+        <strong>Current user</strong>
+        <span data-current-user>Loading...</span>
+      </section>
+
+      <button id="logout-button" class="button button-secondary">Logout</button>
+    </aside>
+
+    <main class="shell-main">
+      <header class="page-header">
+        <h2>Scenario Builder</h2>
+        <p id="scenarios-case-title">Loading current analysis case...</p>
+      </header>
+
+      <section class="page-body section-stack">
+        <section class="form-panel">
+          <div class="page-nav-inline">
+            <a class="button button-secondary" href="./assumptions.html">Open assumptions workspace</a>
+            <a class="button button-secondary" href="./analysis.html">Open analysis workspace</a>
+          </div>
+          <p id="scenarios-status" class="status">Waiting for scenarios workspace.</p>
+        </section>
+
+        <div class="content-grid">
+          <section class="form-panel">
+            <h3>Create Or Clone Scenario</h3>
+            <form id="scenario-form" class="stacked-grid">
+              <div class="field-grid">
+                <label>
+                  Scenario name
+                  <input type="text" id="scenario-name" placeholder="Base scenario 2026" />
+                </label>
+
+                <label>
+                  Scenario type
+                  <select id="scenario-type">
+                    <option value="base">base</option>
+                    <option value="conservative">conservative</option>
+                    <option value="optimistic">optimistic</option>
+                    <option value="custom">custom</option>
+                  </select>
+                </label>
+
+                <label>
+                  Horizon in months
+                  <input type="number" id="scenario-horizon-months" min="1" step="1" value="12" />
+                </label>
+
+                <label>
+                  Clone from scenario
+                  <select id="scenario-clone-source">
+                    <option value="">Start from legacy/base assumptions</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="button">Create scenario</button>
+              </div>
+            </form>
+          </section>
+
+          <aside class="section-stack">
+            <section class="info-panel">
+              <h3>Expected Flow</h3>
+              <ul class="muted-list">
+                <li>Create baseline scenario.</li>
+                <li>Clone conservative and optimistic variants.</li>
+                <li>Edit assumptions per scenario.</li>
+                <li>Compare feasibility outputs in analysis and findings.</li>
+              </ul>
+            </section>
+
+            <section class="info-panel">
+              <h3>Current Active Scenario</h3>
+              <div id="active-scenario-summary" class="stacked-grid"></div>
+            </section>
+          </aside>
+        </div>
+
+        <section class="form-panel">
+          <h3>Scenario Comparison Preview</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Type</th>
+                  <th>Horizon</th>
+                  <th>Baseline</th>
+                  <th>Operating margin</th>
+                  <th>NPV</th>
+                  <th>Critical findings</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="scenarios-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="form-panel">
+          <h3>Scenario Debug Output</h3>
+          <pre id="scenarios-debug-output" class="output compact-output"></pre>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./assets/js/scenarios.js"></script>
+  </body>
+</html>

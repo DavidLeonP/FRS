@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="app-api-base-url" content="../api/" />
+    <title>Statements And Mapping | Financial Reporting System</title>
+    <link rel="stylesheet" href="./assets/css/app.css" />
+  </head>
+  <body class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>FRS</h1>
+        <p>Statement ingestion and account mapping workspace for the active analysis case.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Main</div>
+        <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+        <a class="sidebar-link" href="./setup.html">Company or Project Setup</a>
+        <a class="sidebar-link" href="./financial-data.html">Financial Data Workspace</a>
+        <a class="sidebar-link is-active" href="./statements.html">Statements & Mapping</a>
+        <a class="sidebar-link" href="./scenarios.html">Scenario Builder</a>
+        <a class="sidebar-link" href="./assumptions.html">Assumptions Workspace</a>
+        <a class="sidebar-link" href="./analysis.html">Analysis Workspace</a>
+        <a class="sidebar-link" href="./findings.html">Findings Workspace</a>
+        <a class="sidebar-link" href="./journal-entries.html">Journal Entries</a>
+        <a class="sidebar-link" href="./workspace.html">Accounting Workspace</a>
+        <a class="sidebar-link" href="./report-builder.html">Report Workspace</a>
+      </nav>
+
+      <section class="sidebar-meta">
+        <strong>Current user</strong>
+        <span data-current-user>Loading...</span>
+      </section>
+
+      <button id="logout-button" class="button button-secondary">Logout</button>
+    </aside>
+
+    <main class="shell-main">
+      <header class="page-header">
+        <h2>Statements And Mapping</h2>
+        <p id="statements-case-title">Loading current analysis case...</p>
+      </header>
+
+      <section class="page-body section-stack">
+        <section class="form-panel">
+          <div class="page-nav-inline">
+            <a class="button button-secondary" href="./financial-data.html">Back to financial data</a>
+            <a class="button button-secondary" href="./analysis.html">Open analysis workspace</a>
+          </div>
+          <p id="statements-status" class="status">Waiting for statements workspace.</p>
+        </section>
+
+        <div class="content-grid">
+          <section class="form-panel">
+            <h3>Period And Statement Header</h3>
+            <div class="field-grid">
+              <label>
+                Reporting period
+                <select id="statement-period-select"></select>
+              </label>
+
+              <label>
+                Ensure period from date
+                <input type="date" id="statement-period-date" />
+              </label>
+
+              <label class="field-action">
+                <span>&nbsp;</span>
+                <button type="button" id="ensure-statement-period-button" class="button">Ensure period</button>
+              </label>
+
+              <label>
+                Statement type
+                <select id="statement-type">
+                  <option value="balance_sheet">balance_sheet</option>
+                  <option value="income_statement">income_statement</option>
+                  <option value="cash_flow">cash_flow</option>
+                </select>
+              </label>
+
+              <label>
+                Source type
+                <select id="statement-source-type">
+                  <option value="manual">manual</option>
+                  <option value="upload">upload</option>
+                  <option value="integration">integration</option>
+                </select>
+              </label>
+
+              <label>
+                Source reference
+                <input type="text" id="statement-source-reference" placeholder="Trial balance 2025 / upload file ref" />
+              </label>
+            </div>
+          </section>
+
+          <aside class="section-stack">
+            <section class="info-panel">
+              <h3>Workspace Coverage</h3>
+              <ul class="muted-list">
+                <li>Statement upload or form entry by period.</li>
+                <li>Mapping of raw accounts to normalized catalog.</li>
+                <li>Validation visibility through mapping status.</li>
+              </ul>
+            </section>
+
+            <section class="info-panel">
+              <h3>Design Intent</h3>
+              <p>This screen closes the gap between raw financial statements and the normalized analytical model.</p>
+            </section>
+          </aside>
+        </div>
+
+        <section class="form-panel">
+          <h3>Create Statement Lines</h3>
+          <div class="inline-actions">
+            <button type="button" id="add-statement-line-button" class="button">Add line</button>
+            <button type="button" id="reset-statement-form-button" class="button button-secondary">Reset form</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Raw code</th>
+                  <th>Raw account</th>
+                  <th>Group</th>
+                  <th>Amount</th>
+                  <th>Sign</th>
+                  <th>Mapped account</th>
+                  <th>Notes</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="statement-lines-body"></tbody>
+            </table>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" id="save-statement-button" class="button">Save statement</button>
+          </div>
+        </section>
+
+        <section class="form-panel">
+          <h3>Statements In Selected Period</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Type</th>
+                  <th>Source</th>
+                  <th>Status</th>
+                  <th>Lines</th>
+                  <th>Mapped</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="statements-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="form-panel">
+          <h3>Mapping Panel</h3>
+          <p class="helper-text">Select a saved statement to review and remap its lines against the normalized catalog.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Raw account</th>
+                  <th>Amount</th>
+                  <th>Group</th>
+                  <th>Mapped account</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="mapping-lines-body"></tbody>
+            </table>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="save-mapping-button" class="button">Save mapping</button>
+          </div>
+        </section>
+
+        <section class="form-panel">
+          <h3>Statement Detail Output</h3>
+          <pre id="statements-debug-output" class="output compact-output"></pre>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./assets/js/statements.js"></script>
+  </body>
+</html>

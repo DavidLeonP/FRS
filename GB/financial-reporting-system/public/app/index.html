@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Financial Reporting System</title>
+  </head>
+  <body>
+    <script>
+      (function () {
+        var hasToken = !!window.sessionStorage.getItem('basicAuthToken');
+        var target = hasToken ? './dashboard.html' : './login.html';
+        window.location.replace(target);
+      })();
+    </script>
+  </body>
+</html>

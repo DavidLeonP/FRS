@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="app-api-base-url" content="../api/" />
+    <title>Portfolio | Financial Reporting System</title>
+    <link rel="stylesheet" href="./assets/css/app.css" />
+  </head>
+  <body class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>FRS</h1>
+        <p>Home portfolio for companies, projects, and the latest generated report outputs.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Main</div>
+        <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+        <a class="sidebar-link is-active" href="./portfolio.html">Portfolio</a>
+        <a class="sidebar-link" href="./setup.html">Company or Project Setup</a>
+        <a class="sidebar-link" href="./financial-data.html">Financial Data Workspace</a>
+        <a class="sidebar-link" href="./statements.html">Statements & Mapping</a>
+        <a class="sidebar-link" href="./scenarios.html">Scenario Builder</a>
+        <a class="sidebar-link" href="./assumptions.html">Assumptions Workspace</a>
+        <a class="sidebar-link" href="./analysis.html">Analysis Workspace</a>
+        <a class="sidebar-link" href="./findings.html">Findings Workspace</a>
+        <a class="sidebar-link" href="./journal-entries.html">Journal Entries</a>
+        <a class="sidebar-link" href="./workspace.html">Movements Workspace</a>
+        <a class="sidebar-link" href="./reconciliation.html">Reconciliation</a>
+        <a class="sidebar-link" href="./report-builder.html">Report Workspace</a>
+      </nav>
+
+      <section class="sidebar-meta">
+        <strong>Current user</strong>
+        <span data-current-user>Loading...</span>
+      </section>
+
+      <button id="logout-button" class="button button-secondary">Logout</button>
+    </aside>
+
+    <main class="shell-main">
+      <header class="page-header">
+        <h2>Portfolio</h2>
+        <p>Lists active analysis cases with quick access to continue work and recent generated reports for traceability.</p>
+      </header>
+
+      <section class="page-body">
+        <div class="content-grid">
+          <div class="section-stack">
+            <section class="form-panel">
+              <h3>Analysis Cases</h3>
+              <div id="portfolio-cases" class="stacked-grid"></div>
+              <p id="portfolio-status" class="status">Loading portfolio data.</p>
+            </section>
+          </div>
+
+          <aside class="section-stack">
+            <section class="info-panel">
+              <h3>Recent Reports</h3>
+              <div id="recent-reports" class="stacked-grid"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./assets/js/portfolio.js"></script>
+  </body>
+</html>

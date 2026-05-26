@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="app-api-base-url" content="../api/" />
+    <title>Reconciliation | Financial Reporting System</title>
+    <link rel="stylesheet" href="./assets/css/app.css" />
+  </head>
+  <body class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>FRS</h1>
+        <p>Operational reconciliation view across cash, customers, suppliers, inventory, and pending exceptions.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Main</div>
+        <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+        <a class="sidebar-link" href="./portfolio.html">Portfolio</a>
+        <a class="sidebar-link" href="./setup.html">Company or Project Setup</a>
+        <a class="sidebar-link" href="./financial-data.html">Financial Data Workspace</a>
+        <a class="sidebar-link" href="./statements.html">Statements & Mapping</a>
+        <a class="sidebar-link" href="./scenarios.html">Scenario Builder</a>
+        <a class="sidebar-link" href="./assumptions.html">Assumptions Workspace</a>
+        <a class="sidebar-link" href="./analysis.html">Analysis Workspace</a>
+        <a class="sidebar-link" href="./findings.html">Findings Workspace</a>
+        <a class="sidebar-link" href="./journal-entries.html">Journal Entries</a>
+        <a class="sidebar-link" href="./workspace.html">Movements Workspace</a>
+        <a class="sidebar-link is-active" href="./reconciliation.html">Reconciliation</a>
+        <a class="sidebar-link" href="./report-builder.html">Report Workspace</a>
+      </nav>
+
+      <section class="sidebar-meta">
+        <strong>Current user</strong>
+        <span data-current-user>Loading...</span>
+      </section>
+
+      <button id="logout-button" class="button button-secondary">Logout</button>
+    </aside>
+
+    <main class="shell-main">
+      <header class="page-header">
+        <h2>Reconciliation Workspace</h2>
+        <p>Reviews posted and pending operational activity against the book balances used by the accounting and analytics modules.</p>
+      </header>
+
+      <section class="page-body">
+        <div id="reconciliation-cards" class="stats-grid"></div>
+
+        <div class="content-grid">
+          <div class="section-stack">
+            <section class="form-panel">
+              <h3>Operational Exceptions</h3>
+              <div id="reconciliation-exceptions" class="stacked-grid"></div>
+              <p id="reconciliation-status" class="status">Loading reconciliation summary.</p>
+            </section>
+          </div>
+
+          <aside class="section-stack">
+            <section class="info-panel">
+              <h3>Module intent</h3>
+              <ul class="muted-list">
+                <li>Highlight balances that need follow-up before reporting.</li>
+                <li>Expose pending transactions that still affect operational confidence.</li>
+                <li>Keep reconciliation visible beside journal entries and movements.</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./assets/js/reconciliation.js"></script>
+  </body>
+</html>

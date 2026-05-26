@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="app-api-base-url" content="../api/" />
+    <title>Analysis Workspace | Financial Reporting System</title>
+    <link rel="stylesheet" href="./assets/css/app.css" />
+  </head>
+  <body class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>FRS</h1>
+        <p>Historical and feasibility analysis workspace driven by saved case, financial, and assumptions data.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Main</div>
+        <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+        <a class="sidebar-link" href="./setup.html">Company or Project Setup</a>
+        <a class="sidebar-link" href="./financial-data.html">Financial Data Workspace</a>
+        <a class="sidebar-link" href="./statements.html">Statements & Mapping</a>
+        <a class="sidebar-link" href="./scenarios.html">Scenario Builder</a>
+        <a class="sidebar-link" href="./assumptions.html">Assumptions Workspace</a>
+        <a class="sidebar-link is-active" href="./analysis.html">Analysis Workspace</a>
+        <a class="sidebar-link" href="./findings.html">Findings Workspace</a>
+        <a class="sidebar-link" href="./journal-entries.html">Journal Entries</a>
+        <a class="sidebar-link" href="./workspace.html">Movements Workspace</a>
+        <a class="sidebar-link" href="./report-builder.html">Report Workspace</a>
+      </nav>
+
+      <section class="sidebar-meta">
+        <strong>Current user</strong>
+        <span data-current-user>Loading...</span>
+      </section>
+
+      <button id="logout-button" class="button button-secondary">Logout</button>
+    </aside>
+
+    <main class="shell-main">
+      <header class="page-header">
+        <h2>Analysis Workspace</h2>
+        <p id="analysis-case-title">Loading current analysis case...</p>
+      </header>
+
+      <section class="page-body section-stack">
+        <section class="form-panel">
+          <div class="page-nav-inline">
+            <a class="button button-secondary" href="./financial-data.html">Edit financial data</a>
+            <a class="button button-secondary" href="./assumptions.html">Edit assumptions</a>
+            <a class="button" href="./findings.html">Open findings workspace</a>
+          </div>
+          <p id="analysis-status" class="status">Waiting for analysis data.</p>
+        </section>
+
+        <section class="metric-grid" id="analysis-summary-grid"></section>
+
+        <div class="content-grid">
+          <section class="form-panel">
+            <h3>Indicator Snapshot</h3>
+            <div id="analysis-groups" class="section-stack"></div>
+          </section>
+
+          <aside class="section-stack">
+            <section class="info-panel">
+              <h3>Source Basis</h3>
+              <div id="analysis-source-summary" class="stacked-grid"></div>
+            </section>
+
+            <section class="info-panel">
+              <h3>Interpretation Guardrails</h3>
+              <ul class="muted-list">
+                <li>No indicator should be interpreted in isolation.</li>
+                <li>Liquidity signals must be tied back to working capital behavior and cash flow.</li>
+                <li>Profitability signals must be tied back to cost structure and financing decisions.</li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+
+        <section class="form-panel">
+          <h3>Indicator Dictionary</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Indicator</th>
+                  <th>Group</th>
+                  <th>Formula</th>
+                  <th>Interpretation</th>
+                </tr>
+              </thead>
+              <tbody id="indicator-dictionary-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./assets/js/analysis.js"></script>
+  </body>
+</html>

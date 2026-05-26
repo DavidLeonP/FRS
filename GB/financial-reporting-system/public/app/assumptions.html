@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="app-api-base-url" content="../api/" />
+    <title>Assumptions | Financial Reporting System</title>
+    <link rel="stylesheet" href="./assets/css/app.css" />
+  </head>
+  <body class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>FRS</h1>
+        <p>Build planning inputs for forecast, feasibility, scenarios, and valuation.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Main</div>
+        <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+        <a class="sidebar-link" href="./setup.html">Company or Project Setup</a>
+        <a class="sidebar-link" href="./financial-data.html">Financial Data Workspace</a>
+        <a class="sidebar-link" href="./statements.html">Statements & Mapping</a>
+        <a class="sidebar-link" href="./scenarios.html">Scenario Builder</a>
+        <a class="sidebar-link is-active" href="./assumptions.html">Assumptions Workspace</a>
+        <a class="sidebar-link" href="./analysis.html">Analysis Workspace</a>
+        <a class="sidebar-link" href="./findings.html">Findings Workspace</a>
+        <a class="sidebar-link" href="./journal-entries.html">Journal Entries</a>
+        <a class="sidebar-link" href="./workspace.html">Movements Workspace</a>
+        <a class="sidebar-link" href="./report-builder.html">Report Workspace</a>
+      </nav>
+
+      <section class="sidebar-meta">
+        <strong>Current user</strong>
+        <span data-current-user>Loading...</span>
+      </section>
+
+      <button id="logout-button" class="button button-secondary">Logout</button>
+    </aside>
+
+    <main class="shell-main">
+      <header class="page-header">
+        <h2>Assumptions Workspace</h2>
+        <p>Collects sales, cost, policy, financing, tax, dividend, and valuation assumptions for project mode and strategic scenarios.</p>
+      </header>
+
+      <section class="page-body">
+        <div class="content-grid">
+          <div class="section-stack">
+            <section class="form-panel">
+              <h3>Planning Inputs</h3>
+              <form id="assumptions-form" class="stacked-grid">
+                <div class="field-grid">
+                  <label>
+                    Forecast horizon
+                    <select id="forecast-horizon">
+                      <option value="12-months">12 months</option>
+                      <option value="24-months">24 months</option>
+                      <option value="36-months">36 months</option>
+                    </select>
+                  </label>
+
+                  <label>
+                    Base monthly sales
+                    <input id="base-sales" type="number" min="0" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Growth rate %
+                    <input id="growth-rate" type="number" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Variable cost rate %
+                    <input id="variable-cost-rate" type="number" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Fixed monthly costs
+                    <input id="fixed-costs" type="number" min="0" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Collection policy days
+                    <input id="collection-days" type="number" min="0" step="1" value="30" />
+                  </label>
+
+                  <label>
+                    Payment policy days
+                    <input id="payment-days" type="number" min="0" step="1" value="30" />
+                  </label>
+
+                  <label>
+                    Inventory days
+                    <input id="inventory-days" type="number" min="0" step="1" value="0" />
+                  </label>
+
+                  <label>
+                    CAPEX plan
+                    <input id="capex-plan" type="number" min="0" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Debt amount
+                    <input id="debt-amount" type="number" min="0" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Interest rate %
+                    <input id="interest-rate" type="number" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Debt term months
+                    <input id="debt-term-months" type="number" min="0" step="1" value="0" />
+                  </label>
+
+                  <label>
+                    Tax rate %
+                    <input id="tax-rate" type="number" step="0.01" value="15" />
+                  </label>
+
+                  <label>
+                    Dividend policy %
+                    <input id="dividend-policy" type="number" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Minimum cash threshold
+                    <input id="minimum-cash-threshold" type="number" min="0" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Discount rate %
+                    <input id="discount-rate" type="number" step="0.01" value="12" />
+                  </label>
+                </div>
+
+                <label>
+                  Sales and seasonality notes
+                  <textarea id="sales-notes" placeholder="Capture seasonality, pricing assumptions, customer concentration, and volume patterns."></textarea>
+                </label>
+
+                <label>
+                  Financing assumptions
+                  <textarea id="financing-notes" placeholder="Describe debt conditions, grace periods, covenant constraints, and refinancing assumptions."></textarea>
+                </label>
+
+                <label>
+                  Benchmark or industry reference
+                  <textarea id="benchmark-notes" placeholder="Document external references used for pricing, margin, leverage, or valuation checks."></textarea>
+                </label>
+
+                <div class="checkbox-grid">
+                  <label class="checkbox-card">
+                    <input id="scenario-conservative" type="checkbox" checked />
+                    <span>Conservative scenario enabled.</span>
+                  </label>
+
+                  <label class="checkbox-card">
+                    <input id="scenario-base" type="checkbox" checked />
+                    <span>Base scenario enabled.</span>
+                  </label>
+
+                  <label class="checkbox-card">
+                    <input id="scenario-optimistic" type="checkbox" checked />
+                    <span>Optimistic scenario enabled.</span>
+                  </label>
+
+                  <label class="checkbox-card">
+                    <input id="seed-from-history" type="checkbox" />
+                    <span>Reuse historical movement behavior when it becomes available.</span>
+                  </label>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="button">Save assumptions draft</button>
+                  <button type="button" class="button button-secondary" data-clear-draft>Clear draft</button>
+                  <a class="button button-secondary" href="./scenarios.html">Open scenarios</a>
+                  <a class="button button-secondary" href="./analysis.html">Continue to analysis</a>
+                  <a class="button button-secondary" href="./report-builder.html">Continue to report workspace</a>
+                </div>
+              </form>
+
+              <p id="assumptions-status" class="status">This screen now saves assumptions to the API for the active analysis case.</p>
+            </section>
+          </div>
+
+          <aside class="section-stack">
+            <section class="info-panel">
+              <h3>Projection Scope</h3>
+              <ul class="muted-list">
+                <li>Sales forecast and cash budget.</li>
+                <li>Pro forma statements and financing need.</li>
+                <li>Break-even, NPV, IRR, and scenario comparison.</li>
+              </ul>
+            </section>
+
+            <section class="info-panel">
+              <h3>Design Alignment</h3>
+              <p>This page follows the assumptions workspace from the functional screen map and captures the variables explicitly listed in the requirements.</p>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./assets/js/assumptions.js"></script>
+  </body>
+</html>

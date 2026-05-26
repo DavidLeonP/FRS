@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="app-api-base-url" content="../api/" />
+    <title>Financial Data | Financial Reporting System</title>
+    <link rel="stylesheet" href="./assets/css/app.css" />
+  </head>
+  <body class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <h1>FRS</h1>
+        <p>Capture the historical basis that will later feed ratios, projections, and executive reports.</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-section-title">Main</div>
+        <a class="sidebar-link" href="./dashboard.html">Dashboard</a>
+        <a class="sidebar-link" href="./setup.html">Company or Project Setup</a>
+        <a class="sidebar-link is-active" href="./financial-data.html">Financial Data Workspace</a>
+        <a class="sidebar-link" href="./statements.html">Statements & Mapping</a>
+        <a class="sidebar-link" href="./scenarios.html">Scenario Builder</a>
+        <a class="sidebar-link" href="./assumptions.html">Assumptions Workspace</a>
+        <a class="sidebar-link" href="./analysis.html">Analysis Workspace</a>
+        <a class="sidebar-link" href="./findings.html">Findings Workspace</a>
+        <a class="sidebar-link" href="./journal-entries.html">Journal Entries</a>
+        <a class="sidebar-link" href="./workspace.html">Movements Workspace</a>
+        <a class="sidebar-link" href="./report-builder.html">Report Workspace</a>
+      </nav>
+
+      <section class="sidebar-meta">
+        <strong>Current user</strong>
+        <span data-current-user>Loading...</span>
+      </section>
+
+      <button id="logout-button" class="button button-secondary">Logout</button>
+    </aside>
+
+    <main class="shell-main">
+      <header class="page-header">
+        <h2>Financial Data Workspace</h2>
+        <p>Combines period coverage, source basis, statement ingestion, manual key totals, and the validation checklist requested before analysis can run.</p>
+      </header>
+
+      <section class="page-body">
+        <div class="content-grid">
+          <div class="section-stack">
+            <section class="form-panel">
+              <h3>Coverage And Source Basis</h3>
+              <form id="financial-data-form" class="stacked-grid">
+                <div class="field-grid">
+                  <label>
+                    Financial base
+                    <select id="financial-base">
+                      <option value="statements">uploaded statements</option>
+                      <option value="movements">posted movements</option>
+                      <option value="hybrid">hybrid base</option>
+                    </select>
+                  </label>
+
+                  <label>
+                    Periodicity
+                    <select id="periodicity">
+                      <option value="monthly">monthly</option>
+                      <option value="quarterly">quarterly</option>
+                      <option value="yearly">yearly</option>
+                    </select>
+                  </label>
+
+                  <label>
+                    Historical periods loaded
+                    <input id="historical-periods" type="number" min="1" step="1" value="3" />
+                  </label>
+
+                  <label>
+                    Cutoff date
+                    <input id="cutoff-date" type="date" />
+                  </label>
+
+                  <label>
+                    Primary analysis period
+                    <input id="primary-period-label" type="text" placeholder="FY2025" />
+                  </label>
+
+                  <label>
+                    Comparison baseline
+                    <input id="comparison-period-label" type="text" placeholder="FY2024" />
+                  </label>
+                </div>
+
+                <label>
+                  Source notes
+                  <textarea id="source-notes" placeholder="Record the origin of statements, opening balances, imports, and evidence attached to the case."></textarea>
+                </label>
+
+                <div class="field-grid">
+                  <label>
+                    Statement of financial position
+                    <input id="file-balance-sheet" type="file" />
+                  </label>
+
+                  <label>
+                    Income statement
+                    <input id="file-income-statement" type="file" />
+                  </label>
+
+                  <label>
+                    Cash flow statement
+                    <input id="file-cash-flow" type="file" />
+                  </label>
+
+                  <label>
+                    Notes or mapping support
+                    <input id="file-notes-support" type="file" />
+                  </label>
+                </div>
+
+                <p class="helper-text">Files are available for manual upload now, but browser drafts only persist the typed metadata until backend document endpoints are added.</p>
+
+                <h3>Manual Key Totals</h3>
+                <div class="field-grid">
+                  <label>
+                    Current assets
+                    <input id="current-assets" type="number" min="0" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Non-current assets
+                    <input id="non-current-assets" type="number" min="0" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Current liabilities
+                    <input id="current-liabilities" type="number" min="0" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Non-current liabilities
+                    <input id="non-current-liabilities" type="number" min="0" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Equity
+                    <input id="equity" type="number" min="0" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Revenue
+                    <input id="revenue" type="number" min="0" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Cost of sales
+                    <input id="cost-of-sales" type="number" min="0" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Operating expenses
+                    <input id="operating-expenses" type="number" min="0" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Financing cost
+                    <input id="financing-cost" type="number" min="0" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Net income
+                    <input id="net-income" type="number" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Operating cash flow
+                    <input id="operating-cash-flow" type="number" step="0.01" value="0" />
+                  </label>
+
+                  <label>
+                    Financing cash flow
+                    <input id="financing-cash-flow" type="number" step="0.01" value="0" />
+                  </label>
+                </div>
+
+                <h3>Validation Preparation</h3>
+                <div class="checkbox-grid">
+                  <label class="checkbox-card">
+                    <input id="validated-balance-equation" type="checkbox" />
+                    <span>Assets equal liabilities plus equity.</span>
+                  </label>
+
+                  <label class="checkbox-card">
+                    <input id="validated-subtotals" type="checkbox" />
+                    <span>Statement subtotals and signs have been checked.</span>
+                  </label>
+
+                  <label class="checkbox-card">
+                    <input id="validated-duplicates" type="checkbox" />
+                    <span>Duplicate accounts or duplicated period files were reviewed.</span>
+                  </label>
+
+                  <label class="checkbox-card">
+                    <input id="validated-negative-values" type="checkbox" />
+                    <span>Negative values were reviewed and confirmed by the analyst.</span>
+                  </label>
+
+                  <label class="checkbox-card">
+                    <input id="validated-mapping-ready" type="checkbox" />
+                    <span>Account mapping is ready for the normalized catalog.</span>
+                  </label>
+
+                  <label class="checkbox-card">
+                    <input id="validated-reconciliation-needed" type="checkbox" />
+                    <span>Movement reconciliation is required before releasing diagnostics.</span>
+                  </label>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="button">Save financial data draft</button>
+                  <button type="button" class="button button-secondary" data-clear-draft>Clear draft</button>
+                  <a class="button button-secondary" href="./statements.html">Continue to statements</a>
+                  <a class="button button-secondary" href="./scenarios.html">Continue to scenarios</a>
+                  <a class="button button-secondary" href="./assumptions.html">Continue to assumptions</a>
+                </div>
+              </form>
+
+              <p id="financial-data-status" class="status">This screen now saves the financial basis and validation readiness to the API for the active analysis case.</p>
+            </section>
+          </div>
+
+          <aside class="section-stack">
+            <section class="info-panel">
+              <h3>Minimum Coverage</h3>
+              <ul class="muted-list">
+                <li>At least 2 periods for basic horizontal analysis.</li>
+                <li>Prefer 3 to 5 periods for trends and stronger interpretation.</li>
+                <li>Clearly label whether data comes from statements, movements, or a hybrid base.</li>
+              </ul>
+            </section>
+
+            <section class="info-panel">
+              <h3>What This Enables</h3>
+              <p>Once this screen is completed, the system has the ingredients needed for account mapping, validation, ratio analysis, and future narrative findings.</p>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./assets/js/financial-data.js"></script>
+  </body>
+</html>

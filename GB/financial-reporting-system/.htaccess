@@ -1,0 +1,59 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+RewriteEngine On
+
+# Preserve Authorization header in CGI/FastCGI environments.
+RewriteCond %{HTTP:Authorization} ^(.+)$
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%1]
+
+# Block access to non-public internals.
+RewriteRule ^(?:backend|database)(?:/|$) - [F,L]
+RewriteRule ^\.env$ - [F,L]
+
+# Public root.
+RewriteRule ^$ index.php [QSA,L]
+
+# Legacy `/api/v1/*` compatibility layer for cached frontend assets.
+RewriteRule ^api/v1/health/?$ public/api/system/health.php [QSA,L]
+RewriteRule ^api/v1/auth/me/?$ public/api/auth/me.php [QSA,L]
+RewriteRule ^api/v1/analysis-cases/?$ public/api/analysis-cases/get_all.php [QSA,L]
+
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^api/v1/account-catalog/?$ public/api/account-catalog/upsert.php [QSA,L]
+RewriteCond %{REQUEST_METHOD} !POST
+RewriteRule ^api/v1/account-catalog/?$ public/api/account-catalog/get_all.php [QSA,L]
+
+RewriteRule ^api/v1/analysis-cases/([0-9]+)/periods/?$ public/api/periods/get_all.php?analysis_case_id=$1 [QSA,L]
+RewriteRule ^api/v1/analysis-cases/([0-9]+)/periods/ensure/?$ public/api/periods/ensure.php?analysis_case_id=$1 [QSA,L]
+RewriteRule ^api/v1/periods/([0-9]+)/close/?$ public/api/periods/close.php?period_id=$1 [QSA,L]
+RewriteRule ^api/v1/periods/([0-9]+)/reopen/?$ public/api/periods/reopen.php?period_id=$1 [QSA,L]
+
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^api/v1/analysis-cases/([0-9]+)/journal-entries/?$ public/api/journal-entries/upsert.php?analysis_case_id=$1 [QSA,L]
+RewriteCond %{REQUEST_METHOD} !POST
+RewriteRule ^api/v1/analysis-cases/([0-9]+)/journal-entries/?$ public/api/journal-entries/get_all.php?analysis_case_id=$1 [QSA,L]
+RewriteRule ^api/v1/journal-entries/([0-9]+)/?$ public/api/journal-entries/get_by_id.php?entry_id=$1 [QSA,L]
+RewriteRule ^api/v1/journal-entries/([0-9]+)/approve/?$ public/api/journal-entries/approve.php?entry_id=$1 [QSA,L]
+RewriteRule ^api/v1/journal-entries/([0-9]+)/post/?$ public/api/journal-entries/post.php?entry_id=$1 [QSA,L]
+RewriteRule ^api/v1/journal-entries/([0-9]+)/cancel/?$ public/api/journal-entries/cancel.php?entry_id=$1 [QSA,L]
+RewriteRule ^api/v1/journal-entries/([0-9]+)/reverse/?$ public/api/journal-entries/reverse.php?entry_id=$1 [QSA,L]
+RewriteRule ^api/v1/analysis-cases/([0-9]+)/journal-book/?$ public/api/journal-entries/journal_book.php?analysis_case_id=$1 [QSA,L]
+RewriteRule ^api/v1/analysis-cases/([0-9]+)/trial-balance/?$ public/api/journal-entries/trial_balance.php?analysis_case_id=$1 [QSA,L]
+
+RewriteCond %{REQUEST_METHOD} POST
+RewriteRule ^api/v1/analysis-cases/([0-9]+)/movements/?$ public/api/movements/upsert.php?analysis_case_id=$1 [QSA,L]
+RewriteCond %{REQUEST_METHOD} !POST
+RewriteRule ^api/v1/analysis-cases/([0-9]+)/movements/?$ public/api/movements/get_all.php?analysis_case_id=$1 [QSA,L]
+RewriteRule ^api/v1/movements/([0-9]+)/approve/?$ public/api/movements/approve.php?movement_id=$1 [QSA,L]
+RewriteRule ^api/v1/movements/([0-9]+)/post/?$ public/api/movements/post.php?movement_id=$1 [QSA,L]
+RewriteRule ^api/v1/movements/([0-9]+)/cancel/?$ public/api/movements/cancel.php?movement_id=$1 [QSA,L]
+RewriteRule ^api/v1/movements/([0-9]+)/reverse/?$ public/api/movements/reverse.php?movement_id=$1 [QSA,L]
+
+# File-based API entrypoints.
+RewriteRule ^api/?$ public/api/index.php [QSA,L]
+RewriteRule ^api/(.*)$ public/api/$1 [QSA,L]
+
+# Frontend application and assets exposed from /app/*
+RewriteRule ^app/?$ public/app/index.html [QSA,L]
+RewriteRule ^app/(.*)$ public/app/$1 [QSA,L]
